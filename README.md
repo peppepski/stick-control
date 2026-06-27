@@ -46,12 +46,38 @@ Open [http://localhost:3000](http://localhost:3000).
 > Audio starts on the first **Start** / **Tap** press (browsers require a user
 > gesture before playing sound).
 
+## Terminal edition (no browser, no localhost)
+
+Prefer to stay in the shell? There's a self-contained Node CLI that generates
+an exercise and plays it with a live metronome — the current stroke lights up
+in time and each click rings the terminal bell. No build step, no server.
+
+```bash
+node cli/stick-control.mjs                 # 16 strokes of Stick Control classics at 90 BPM
+node cli/stick-control.mjs --print         # just print a pattern and exit
+npm run cli -- --bpm 120 --length 12 --mode noRepeats --lead R
+```
+
+| Flag | Meaning | Default |
+| --- | --- | --- |
+| `--bpm <n>` | Tempo (30–300) | `90` |
+| `--length <n>` | Strokes in the exercise | `16` |
+| `--mode <m>` | `random` · `balanced` · `noRepeats` · `classic` | `classic` |
+| `--lead <R\|L>` | Force the lead (first) hand | any |
+| `--bars <n>` | Loop count, then stop (`0` = forever) | `4` |
+| `--sub <n>` | Clicks per beat (1–4) | `1` |
+| `--no-bell` | Silence the terminal beep | — |
+| `--print` | Print the pattern and exit | — |
+
+Press `Ctrl-C` to stop.
+
 ## Scripts
 
 - `npm run dev` — start the dev server.
 - `npm run build` — production build.
 - `npm run start` — serve the production build.
 - `npm run lint` — run ESLint.
+- `npm run cli` — run the terminal generator + metronome (pass flags after `--`).
 
 ## Tech
 
